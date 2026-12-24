@@ -1,0 +1,4 @@
+results/*.rds
+Rplots.pdf
+.Rhistory
+.DS_Store

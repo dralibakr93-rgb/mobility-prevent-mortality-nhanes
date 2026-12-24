@@ -1,0 +1,18 @@
+var,set,miss,N
+Total cholesterol,Eligible adults,495,8966
+HDL cholesterol,Eligible adults,495,8966
+Systolic blood pressure,Eligible adults,317,8966
+eGFR,Eligible adults,530,8966
+Body mass index,Eligible adults,131,8966
+Diabetes,Eligible adults,4,8966
+Current smoking,Eligible adults,10,8966
+Antihypertensive use,Eligible adults,20,8966
+Statin use,Eligible adults,0,8966
+Mobility,Eligible adults,84,8966
+Family income,Analysed cohort,641,6940
+Education,Analysed cohort,4,6940
+Smoking history,Analysed cohort,0,6940
+Chronic lung disease,Analysed cohort,20,6940
+Cancer history,Analysed cohort,7,6940
+Arthritis,Analysed cohort,19,6940
+Depressive symptoms,"Analysed cohort, 2005 to 2018",282,6183

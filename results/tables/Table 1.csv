@@ -1,0 +1,37 @@
+Characteristic,No mobility limitation,Mobility limitation,SMD
+"Participants, n","5,050","1,890",""
+"Age, years, mean (SD)",66.9 (5.3),68.7 (5.7),0.33
+"Women, n (%)","2,479 (52.7)","1,113 (64.9)",0.25
+"Race and ethnicity, n (%)","","",""
+Non-Hispanic White,"2,284 (79.8)",799 (74.4),-0.13
+Non-Hispanic Black,966 (7.0),424 (10.1),0.11
+Hispanic,"1,361 (7.9)",525 (9.8),0.07
+Other race or ethnicity,439 (5.4),142 (5.7),0.01
+"Education, n (%)","","",""
+Less than high school,"1,327 (13.4)",713 (25.3),0.30
+High school,"1,120 (23.0)",494 (30.4),0.17
+More than high school,"2,602 (63.6)",680 (44.3),-0.39
+"Family income to poverty ratio, mean (SD)",3.5 (1.5),2.7 (1.5),-0.51
+"Smoking, n (%)","","",""
+Never,"2,639 (52.1)",855 (44.6),-0.15
+Former,"1,831 (37.8)",676 (38.2),0.01
+Current,580 (10.1),359 (17.2),0.21
+PREVENT inputs and risk,"","",""
+"Systolic blood pressure, mm Hg, mean (SD)",130.3 (17.8),130.3 (18.2),0.00
+"Total cholesterol, mg/dL, mean (SD)",203.9 (36.9),197.3 (37.1),-0.18
+"HDL cholesterol, mg/dL, mean (SD)",56.8 (15.6),54.2 (14.4),-0.17
+"Body mass index, kg/m², mean (SD)",27.9 (4.6),29.8 (4.9),0.40
+"eGFR, mL/min/1.73 m², mean (SD)",81.4 (15.0),78.5 (18.0),-0.18
+"Diabetes, n (%)",880 (13.1),543 (22.5),0.25
+"Antihypertensive medication, n (%)","2,156 (40.5)","1,074 (54.6)",0.29
+"Statin, n (%)","1,534 (31.2)",677 (35.7),0.09
+"10-year total CVD risk, %, mean (SD)",12.2 (6.4),15.4 (7.8),0.44
+"10-year ASCVD risk, %, mean (SD)",7.4 (3.8),9.0 (4.5),0.38
+"Health and function, n (%)","","",""
+Arthritis,"1,868 (40.9)","1,255 (70.5)",0.62
+Chronic lung disease,270 (7.0),300 (17.2),0.32
+History of cancer,800 (20.5),329 (22.5),0.05
+PHQ-9 score of 10 or higher,144 (2.8),217 (12.3),0.36
+Hospital stay in the past year,414 (8.0),361 (18.4),0.31
+Limitation in activities of daily living,325 (5.4),852 (39.6),0.90
+Limitation in instrumental activities,396 (7.4),920 (50.5),1.08

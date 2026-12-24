@@ -1,0 +1,10 @@
+# PREVENT-equivalent risk across the range, share crossing guideline thresholds, and cancer versus other noncardiovascular death
+suppressPackageStartupMessages({library(data.table);library(survey);library(survival)}); options(survey.lonely.psu="adjust")
+D <- readRDS("results/setup.rds")$D; des <- svydesign(~psu, strata=~interaction(y,strat,drop=TRUE), weights=~wt, data=D, nest=TRUE); co <- subset(des, ok%in%TRUE); df <- degf(co); q <- qt(.975,df)
+p <- seq(.03,.25,.0025); one <- function(x) { m <- svycoxph(as.formula(paste("Surv(t,cvd)~mob+",x)),design=co); b <- coef(m); V <- vcov(m); r <- b[1]/b[2]; g <- c(1/b[2],-b[1]/b[2]^2); list(r=r,se=sqrt(drop(t(g)%*%V%*%g)),b=b,ci=confint(m,ddf=df)) }
+a <- one("lp"); s <- one("lpa"); print(a); print(s)
+E <- data.table(p=p,est=plogis(qlogis(p)+a$r),lo=plogis(qlogis(p)+a$r-q*a$se),hi=plogis(qlogis(p)+a$r+q*a$se)); fwrite(E,"results/equivalent.csv")
+z <- function(o,th,v,lab) { cut <- plogis(qlogis(th)-o$r); f <- as.formula(sprintf("~I(%s>=%.8f&%s<%.8f)",v,cut,v,th)); l <- subset(co,mob==1); b <- subset(l, get(v)<th); k <- svyciprop(f,l,method="beta",df=degf(l)); kb <- svyciprop(f,b,method="beta",df=degf(b)); tt <- svytotal(as.formula(sprintf("~I(as.integer(%s>=%.8f&%s<%.8f))",v,cut,v,th)),l); data.table(threshold=lab,cut=100*cut,pct_lim=100*as.numeric(k),pct_below=100*as.numeric(kb),n_below=nrow(b$variables[b$variables$mob==1&b$variables$ok,]),adults_m=as.numeric(tt)/1e6,lo=(as.numeric(tt)-q*SE(tt))/1e6,hi=(as.numeric(tt)+q*SE(tt))/1e6) }
+W <- rbind(z(a,.075,"total_cvd","Total CVD 7.5%"),z(s,.05,"ascvd","ASCVD 5%"),use.names=FALSE); print(W); fwrite(W,"results/crossing.csv")
+D[, can:=as.integer(dth==1&cause%in%2)][, oth:=as.integer(ncv==1&!cause%in%2)]; co <- subset(svydesign(~psu, strata=~interaction(y,strat,drop=TRUE), weights=~wt, data=D, nest=TRUE), ok%in%TRUE)
+X <- rbindlist(lapply(c("can","oth"),function(o) { m <- svycoxph(as.formula(paste0("Surv(t,",o,")~mob+L1+L2+L3+G1+G2+G3+female")),design=co); b <- coef(m)[1]; e <- sqrt(vcov(m)[1,1]); data.table(outcome=o,events=m$nevent,hr=exp(b),lo=exp(b-q*e),hi=exp(b+q*e)) })); print(X); fwrite(X,"results/cancer_other.csv")
