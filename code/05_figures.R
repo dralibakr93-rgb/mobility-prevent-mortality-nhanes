@@ -1,4 +1,4 @@
-# Figures 1 to 3, drawn from the saved results
+# Figures 1 to 4, drawn from the saved results
 source("code/05_figure_setup.R")
 R <- fread("results/absolute_risk.csv"); A <- readRDS("results/setup.rds")$D[ok==TRUE]; f <- readRDS("results/flow.rds")
 # Figure 1, participant flow
@@ -51,4 +51,29 @@ bx <- 62; bw <- 54; pos <- function(v) bx+bw*(tr(v)-tr(1))/(tr(up)-tr(1))
 F3 <- F3+annotation_raster(bar(cream,brick),bx,bx+bw,5.6,8.2,interpolate=TRUE)+annotate("segment",x=pos(c(2,5,10,20,30)),xend=pos(c(2,5,10,20,30)),y=5.6,yend=8.2,colour="white",linewidth=.25)+
   tx(pos(c(2,5,10,20,30)),3.3,c("2%","5%","10%","20%","30%"),8)+tx(bx+bw/2,10.9,"10-year mortality",8)
 F3 <- F3+canvas(W,H); save(F3,"Figure 3",W,H)
-
+# Figure 4, subgroups and sensitivity analyses, overall result last
+A <- fread("results/models.csv")[outcome%in%c("cvd","ncv")&term=="mob"]; I <- fread("results/imputation.csv")
+I[, analysis := paste0(model,", multiple imputation")]; i2 <- merge(I[,.(analysis,outcome,hr,lo,hi)], A[analysis=="Primary model",.(outcome,n,events)], by="outcome"); i2[, se := (log(hi)-log(lo))/(2*1.98)]
+A <- rbind(A[,.(analysis,outcome,n,events,hr,lo,hi,se)], i2[,.(analysis,outcome,n,events,hr,lo,hi,se)])
+rows <- list(`Adjustment`=c("Age and sex only, all eligible adults"="Age and sex, all eligible adults","Age and sex only"="Age and sex, without PREVENT","Body mass index added"="Primary model and BMI","Primary model, Model 2 participants"="Primary model, Model 2 sample","Model 2"="Model 2","Model 2, multiple imputation"="Model 2, imputed covariates","Primary model, Model 3 participants"="Primary model, Model 3 sample","Model 2, Model 3 participants"="Model 2, Model 3 sample","Model 3"="Model 3","Model 3, multiple imputation"="Model 3, imputed covariates"),
+ `Subgroup`=c("Men"="Men","Women"="Women","Age 60 to 69"="Age 60 to 69 years","Age 70 to 79"="Age 70 to 79 years","Never smokers"="Never smoked","Former or current smokers"="Former or current smoking"),
+ `Excluded from the analysis`=c("First 2 years of follow-up excluded"="First 2 years of follow-up","First 5 years of follow-up excluded"="First 5 years of follow-up","Arthritis excluded"="Arthritis","Limitation from musculoskeletal conditions only excluded"="Musculoskeletal causes only","Cancer history excluded"="Cancer","Chronic lung disease excluded"="Chronic lung disease","Hospital stay in past year excluded"="Hospital stay in past year","Cancer, lung disease or hospital stay excluded"="All three illness groups","Statin users excluded"="Statin use","2011 to 2014 excluded"="2011 to 2014 cycles"),
+ `Reference risk or time scale`=c("PREVENT ASCVD as anchor"="PREVENT risk of ASCVD","PREVENT heart failure as anchor"="PREVENT risk of heart failure","Inputs outside PREVENT ranges set to the limit"="Inputs set to PREVENT limits","Age as the time scale"="Age as the time scale"))
+rh <- 4.75; W <- 178; nr <- sum(lengths(rows))+length(rows); H <- 15+nr*rh+1.5+7+12
+L <- list(); yy <- H-15; heads <- list()
+for (h in names(rows)) { heads[[h]] <- yy-rh/2; yy <- yy-rh; for (k in names(rows[[h]])) { L[[length(L)+1]] <- data.table(analysis=k,lab=rows[[h]][[k]],y=yy-rh/2); yy <- yy-rh } }
+yo <- yy-1.5-3.5; L <- rbindlist(L); P <- merge(L,A,by="analysis"); stopifnot(nrow(P)==2*nrow(L)); O <- A[analysis=="Primary model"]
+px <- list(cvd=c(67.5,90),ncv=c(130.5,153)); dx <- c(cvd=64.5,ncv=127.5); hx <- c(cvd=115,ncv=177.8); lim <- log(c(.78,3.7)); fx <- function(o,v) mapply(function(a,b) px[[a]][1]+(log(b)-lim[1])/diff(lim)*diff(px[[a]]),o,v)
+P[, `:=`(xe=fx(outcome,hr),xa=fx(outcome,lo),xb=fx(outcome,hi))][, s := sqrt((1/se^2)/max(1/se^2)),by=outcome][, s := 1.05+1.0*s]
+O[, `:=`(xe=fx(outcome,hr),xa=fx(outcome,lo),xb=fx(outcome,hi))]
+tb <- H-15; F4 <- ggplot()+annotate("rect",xmin=0,xmax=W,ymin=yo-3.3,ymax=yo+3.3,fill="#FBECE5")+annotate("segment",x=0,xend=W,y=yo+3.5,yend=yo+3.5,colour=ink,linewidth=.45)
+for (o in c("cvd","ncv")) { z <- fx(o,1); e <- O[outcome==o]
+  F4 <- F4+annotate("segment",x=z,xend=z,y=tb,yend=yo-3.6,linetype="22",colour=grey,linewidth=.4)+annotate("segment",x=e$xe,xend=e$xe,y=tb,yend=yo,colour=brick,linewidth=.3,alpha=.55)+
+   annotate("segment",x=px[[o]][1],xend=px[[o]][2],y=yo-3.8,yend=yo-3.8,colour=ink,linewidth=.35)+annotate("segment",x=fx(o,c(1,2,3)),xend=fx(o,c(1,2,3)),y=yo-3.8,yend=yo-4.7,colour=ink,linewidth=.35)+tx(fx(o,c(1,2,3)),yo-6.5,c("1","2","3"),8)+tx(mean(px[[o]]),yo-10.2,"Hazard ratio",8) }
+F4 <- F4+geom_segment(data=P,aes(x=xa,xend=xb,y=y,yend=y),colour=navy,linewidth=.45)+geom_tile(data=P,aes(xe,y,width=s,height=s),fill=navy)+
+  geom_text(data=P,aes(hx[outcome],y,label=sprintf("%.2f (%.2f to %.2f)",hr,lo,hi)),hjust=1,size=pt(8),family=fam,colour=ink)+geom_text(data=P,aes(dx[outcome],y,label=fm(events)),hjust=1,size=pt(8),family=fam,colour=ink)+
+  geom_text(data=P[outcome=="cvd"],aes(52.5,y,label=fm(n)),hjust=1,size=pt(8),family=fam,colour=ink)+tx(2.5,L$y,L$lab,8,0)+tx(.5,unlist(heads),names(heads),8,0,"bold")+
+  geom_segment(data=O,aes(x=xa,xend=xb,y=yo,yend=yo),colour=brick,linewidth=.9)+geom_tile(data=O,aes(xe,yo,width=3.3,height=3.3),fill=brick)+
+  tx(hx[O$outcome],yo,sprintf("%.2f (%.2f to %.2f)",O$hr,O$lo,O$hi),8.5,1,"bold",brick)+tx(dx[O$outcome],yo,fm(O$events),8.5,1,"bold",brick)+tx(52.5,yo,fm(O$n[1]),8.5,1,"bold",brick)+tx(1,yo,"Overall, primary model",8.5,0,"bold",brick)+
+  tx(c(52.5,64.5,115,127.5,177.8),H-11.6,c("n","Deaths","HR (95% CI)","Deaths","HR (95% CI)"),8,1)+tx(c(56,119),H-3.5,c("A","B"),11,0,"bold")+tx(c(60.5,123.5),H-3.6,c("Cardiovascular death","Noncardiovascular death"),9,0,"bold")+canvas(W,H)
+save(F4,"Figure 4",W,H)

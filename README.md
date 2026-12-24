@@ -14,8 +14,8 @@ Set the working directory to this folder and run the scripts in this order.
 | `code/03b_equivalent_risk.R` | PREVENT-equivalent risk; deaths from cancer and from other causes | `results/equivalent.csv`, `results/crossing.csv`, `results/cancer_other.csv` |
 | `code/04_descriptive.R` | participant characteristics, prevalence, grip strength and multiple imputation | `results/table1.csv`, `results/prevalence.csv`, `results/imputation.csv` |
 | `code/04b_missing_by_cycle.R` | missing values in each survey cycle | `results/missing_by_cycle.csv` |
-| `code/05_figures.R` | Figures 1 to 3 | `figures` |
-| `code/05b_supplementary_figures.R` | Supplementary Figures S1 to S3 | `figures` |
+| `code/05_figures.R` | Figures 1 to 4 | `figures` |
+| `code/05b_supplementary_figures.R` | Supplementary Figures S1 and S2 | `figures` |
 | `code/06_tables.R` | Tables 1 and 2 and Supplementary Tables S1 to S3 | `results/tables` |
 | `code/07_analytic_data.R` | analytic dataset and data dictionary | `data/analytic_data.csv`, `data/data_dictionary.csv` |
 
