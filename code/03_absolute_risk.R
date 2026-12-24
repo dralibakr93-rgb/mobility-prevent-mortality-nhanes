@@ -27,8 +27,9 @@ cst <- function(w) { v <- w>0; B <- A[v]; B$ww <- w[v]; g <- function(f) { m <- 
 th <- function(w) { a <- unlist(cif(X,E2,w)); b <- unlist(cif(X3,E3,w)); c(a, a[3]-a[1], a[4]-a[2], b, b[3]-b[1], b[4]-b[2], b[5]-b[1], b[6]-b[2], eqv(w), unlist(lapply(I, aj, w=w)), km25(w)) }
 nm <- c("CVD None","Non-CVD None","CVD Any","Non-CVD Any","CVD difference","Non-CVD difference","CVD None (degree)","Non-CVD None (degree)","CVD Some","Non-CVD Some","CVD Severe","Non-CVD Severe","CVD difference some","Non-CVD difference some","CVD difference severe","Non-CVD difference severe",
   paste("Equivalent of",c(5,7.5,10,15,20)), as.vector(t(outer(paste(cells$b,cells$l,sep=" | "),c("CVD","Non-CVD"),paste,sep=" | "))), "2.5-y survival None","2.5-y survival Any")
-est <- c(th(w0), cst(w0)); nm <- c(nm,"C PREVENT","C PREVENT + mobility","C PREVENT, age, sex","C PREVENT, age, sex + mobility","C change, PREVENT","C change, PREVENT, age, sex")
-TH <- parallel::mclapply(seq_len(ncol(W)), function(j) c(th(W[,j]), cst(W[,j])), mc.cores=max(1,parallel::detectCores())); TH <- do.call(cbind, TH)
+shr <- function(a) a[6]/(a[5]+a[6])               # noncardiovascular share of the 10-year excess
+est <- c(th(w0), cst(w0)); est <- c(est, shr(est)); nm <- c(nm,"C PREVENT","C PREVENT + mobility","C PREVENT, age, sex","C PREVENT, age, sex + mobility","C change, PREVENT","C change, PREVENT, age, sex","Non-CVD share of the excess")
+TH <- parallel::mclapply(seq_len(ncol(W)), function(j) { a <- c(th(W[,j]), cst(W[,j])); c(a, shr(a)) }, mc.cores=max(1,parallel::detectCores())); TH <- do.call(cbind, TH)
 se <- sqrt(rowSums(sweep((TH-est)^2, 2, scl, "*")))
 isp <- grepl("^(CVD|Non-CVD) (None|Any|Some|Severe)|Equivalent|\\||survival", nm)
 lo <- ifelse(isp, plogis(qlogis(est)-q*se/(est*(1-est))), est-q*se); hi <- ifelse(isp, plogis(qlogis(est)+q*se/(est*(1-est))), est+q*se)

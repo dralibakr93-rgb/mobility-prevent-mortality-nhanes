@@ -10,7 +10,7 @@ Set the working directory to this folder and run the scripts in this order.
 |---|---|---|
 | `code/01_build_data.R` | reads the raw files, derives the variables and calculates PREVENT risk | `data/cohort.rds` |
 | `code/02_models.R` | cause-specific Cox models, further adjustment, interactions and sensitivity analyses | `results/setup.rds`, `results/models.csv` |
-| `code/03_absolute_risk.R` | 10-year risks, survival at 2.5 years and the C statistic, with jackknife intervals | `results/absolute_risk.csv`, `results/cells.csv`, `results/curves.csv` |
+| `code/03_absolute_risk.R` | 10-year risks, the noncardiovascular share of the excess deaths, survival at 2.5 years and the C statistic, with jackknife intervals | `results/absolute_risk.csv`, `results/cells.csv`, `results/curves.csv` |
 | `code/03b_equivalent_risk.R` | PREVENT-equivalent risk; deaths from cancer and from other causes | `results/equivalent.csv`, `results/crossing.csv`, `results/cancer_other.csv` |
 | `code/04_descriptive.R` | participant characteristics, prevalence, grip strength and multiple imputation | `results/table1.csv`, `results/prevalence.csv`, `results/imputation.csv` |
 | `code/04b_missing_by_cycle.R` | missing values in each survey cycle | `results/missing_by_cycle.csv` |

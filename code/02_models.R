@@ -70,6 +70,18 @@ rt <- function(x, terms) { L <- rbind(copy(D)[,`:=`(ev=cvd,ty=0)],copy(D)[,`:=`(
   m <- svycoxph(as.formula(paste0("Surv(t,ev)~",x,"+",x,":ty+(",base,")+(",base,"):ty+strata(ty)")),design=dl)
   k <- grep("ty",grep(x,names(coef(m)),value=TRUE),value=TRUE); r <- row(m,k,"Noncardiovascular to cardiovascular ratio",dl,"ratio"); r }
 R <- rbind(R, rt("mob"))
+# analyses not specified before the study: smoking history, illness at entry, later follow-up, body mass index, selection, and Model 2 where depressive symptoms were measured
+Z <- copy(D)[, `:=`(ever=as.integer(smkh != "Never"), five=5, eligible=inc & elig %in% 1 & !is.na(mo) & !is.na(mob))]
+z <- which(is.finite(Z$bmi)); b <- ns(Z$bmi[z], knots=quantile(A$bmi,c(1/3,2/3)), Boundary.knots=range(A$bmi)); for (j in 1:3) set(Z, z, paste0("B",j), b[,j])
+de2 <- svydesign(~psu, strata=~interaction(y,strat,drop=TRUE), weights=~wt, data=Z, nest=TRUE); cx <- subset(de2, ok %in% TRUE); ce <- subset(de2, eligible %in% TRUE); N <- list()
+for (o in oc) { d <- subset(cx, t>5); m <- svycoxph(as.formula(paste0("Surv(five,t,",o,")~mob+",base)),design=d); N[[length(N)+1]] <- row(m,"mob","First 5 years of follow-up excluded",d,o)
+  d <- subset(cx, ca%in%0 & copdx%in%0 & hosp%in%2); N[[length(N)+1]] <- row(fit(o,"mob",base,d),"mob","Cancer, lung disease or hospital stay excluded",d,o)
+  d <- subset(cx, ever%in%1); N[[length(N)+1]] <- row(fit(o,"mob",base,d),"mob","Former or current smokers",d,o)
+  N[[length(N)+1]] <- row(fit(o,"mob*ever",base,cx),"mob:ever","Interaction: smoking history",cx,o)
+  N[[length(N)+1]] <- row(fit(o,"mob",paste0(base,"+B1+B2+B3"),cx),"mob","Body mass index added",cx,o)
+  N[[length(N)+1]] <- row(fit(o,"mob",paste0("female+",ag),ce),"mob","Age and sex only, all eligible adults",ce,o)
+  N[[length(N)+1]] <- row(fit(o,"mob",adj2,c3),"mob","Model 2, Model 3 participants",c3,o) }
+R <- rbind(R, rbindlist(N))
 saveRDS(R,"results/models.rds"); fwrite(R,"results/models.csv")
 saveRDS(list(D=D,kp=kp,bp=bp,ka=ka,ba=ba),"results/setup.rds")
 print(R[,.(analysis=substr(analysis,1,52),outcome,term,n,events,est=sprintf("%.2f (%.2f-%.2f)",hr,lo,hi),p=signif(p,2))],nrows=300)
