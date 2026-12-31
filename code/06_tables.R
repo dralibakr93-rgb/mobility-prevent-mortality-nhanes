@@ -13,7 +13,7 @@ names(t1) <- c("Characteristic","No mobility limitation","Mobility limitation","
 out(t1,"Table 1")
 # Table 2
 A <- readRDS("results/setup.rds")$D[ok==TRUE]; g <- function(an,tm) lapply(c("cvd","ncv","dth"),function(o) M[analysis==an&term==tm&outcome==o])
-ln <- function(lab,sel,an,tm,ref=FALSE) { n <- sum(sel); e <- c(sum(A$cvd[sel]),sum(A$ncv[sel])); v <- if(ref) c("1 (reference)","1 (reference)") else { z <- g(an,tm); c(hr(z[[1]]),hr(z[[2]])) }; data.table(a=lab,b=fm(n),c=as.character(e[1]),d=v[1],e=as.character(e[2]),f=v[2]) }
+ln <- function(lab,sel,an,tm,ref=FALSE) { n <- sum(sel); e <- c(sum(A$cvd[sel]),sum(A$ncv[sel])); v <- if(ref) c("1 (reference)","1 (reference)") else { z <- g(an,tm); c(hr(z[[1]]),hr(z[[2]])) }; data.table(a=lab,b=fm(n),c=as.character(e[1]),d=if(e[1]<10) paste0(v[1],"\u2020") else v[1],e=as.character(e[2]),f=v[2]) } # \u2020 marks an estimate based on 5 to 9 deaths
 sp <- function(x) data.table(a=x,b="",c="",d="",e="",f=""); ty <- A$item
 t2 <- rbind(sp("Mobility limitation"),ln("None",A$mob==0,ref=TRUE),ln("Any (primary analysis)",A$mob==1,"Primary model","mob"),sp("Degree of difficulty"),ln("Some",A$levn==1,"Degree","levSome"),ln("Severe",A$levn==2,"Degree","levMuch"),
  data.table(a="Per degree",b="",c="",d=hr(M[analysis=="Degree trend"&outcome=="cvd"]),e="",f=hr(M[analysis=="Degree trend"&outcome=="ncv"])),sp("Activity"),ln("Stairs only",ty=="Stairs","Item","itemStairs"),ln("Walking a quarter mile only",ty=="Walk","Item","itemWalk"),ln("Both",ty=="Both","Item","itemBoth"),ln("Walking without equipment",ty=="Equip","Item","itemEquip"),

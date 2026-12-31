@@ -20,8 +20,15 @@ xs <- cxs[["All"]]-1.25; S1 <- S1+annotate("segment",x=xs,xend=xs,y=H-9,yend=y2-
 bx <- lx+20; bw <- 60; S1 <- S1+annotation_raster(bar("#F4F3F0","#86A3C8"),bx,bx+bw,5.4,7.8,interpolate=TRUE)+tx(bx+bw*c(0,2,4,6,8,10,12,14)/14,3.2,c("0","2","4","6","8","10","12","14"),8)+tx(bx-2,6.6,"Missing, %",8,1)+canvas(W,H)
 save(S1,"Supplementary Figure S1",W,H)
 
-# Supplementary Figure S2, PREVENT-equivalent risk
-eq <- fread("results/equivalent.csv"); E <- ggplot(eq,aes(100*p,100*est))+geom_ribbon(aes(ymin=100*lo,ymax=100*hi),fill="#D3DCE8")+geom_abline(slope=1,intercept=0,linetype="dashed",linewidth=.4,colour=grey)+geom_line(colour=navy,linewidth=.8)+annotate("text",x=20.3,y=17,label="Same risk",colour=dk,size=pt(8.5),family=fam,hjust=0)+
- scale_x_continuous(breaks=c(5,7.5,10,15,20,25),labels=c("5","7.5","10","15","20","25"),limits=c(3,25),expand=c(0,0))+scale_y_continuous(breaks=seq(0,40,10),limits=c(0,40),expand=c(0,0))+labs(x="PREVENT 10-year risk of total CVD with mobility limitation, %",y="PREVENT risk without limitation at the\nsame cardiovascular mortality, %")+
- theme_classic(base_size=9,base_family=fam)+theme(axis.line=element_line(linewidth=.35,colour=ink),axis.ticks=element_line(linewidth=.35,colour=ink),axis.text=element_text(size=8,colour=ink),axis.title=element_text(size=8.5,colour=ink),plot.margin=margin(4,12,4,4))
-save(E,"Supplementary Figure S2",120,90)
+# Supplementary Figure S2, overlap of the two groups by sex, age and PREVENT risk
+A <- readRDS("results/setup.rds")$D[ok==TRUE]; ab <- c("60 to 64","65 to 69","70 to 74","75 to 79"); rb <- c("<7.5%","7.5 to <15%","15 to <25%","\u226525%")
+A[, `:=`(ag=cut(age,c(60,65,70,75,80),right=FALSE,labels=ab),rk=cut(100*total_cvd,c(0,7.5,15,25,100),right=FALSE,labels=rb))]
+O <- merge(CJ(sex=1:2,ag=ab,rk=rb,sorted=FALSE),A[,.(n=.N,k=sum(mob),p=100*weighted.mean(mob,wt)),by=.(sex,ag=as.character(ag),rk=as.character(rk))],by=c("sex","ag","rk"),all.x=TRUE); O[is.na(n), `:=`(n=0L,k=0L)]; fwrite(O,"results/overlap_cells.csv"); stopifnot(sum(O$n)==nrow(A),sum(O$k)==sum(A$mob))
+W <- 160; tw <- 15.6; th <- 12; g <- 1; x0 <- c(20,92); H <- 84; yt <- 66; O[, `:=`(xl=x0[sex]+(match(rk,rb)-1)*(tw+g),yy=yt-(match(ag,ab)-1)*(th+g),few=n<30)]; O[, dark := !few&p>=45]
+S2 <- ggplot(O)+geom_rect(data=O[few==FALSE],aes(xmin=xl,xmax=xl+tw,ymin=yy-th,ymax=yy,fill=p))+geom_rect(data=O[few==TRUE],aes(xmin=xl+.15,xmax=xl+tw-.15,ymin=yy-th+.15,ymax=yy-.15),fill="white",colour="#C9C8C4",linewidth=.35)+
+  geom_text(data=O[few==FALSE],aes(xl+tw/2,yy-4.4,label=sprintf("%.0f%%",p),colour=dark),size=pt(10.5),fontface="bold",family=fam)+geom_text(data=O[few==FALSE],aes(xl+tw/2,yy-8.9,label=paste0(k,"/",fm(n)),colour=dark),size=pt(8),family=fam)+geom_text(data=O[few==TRUE],aes(xl+tw/2,yy-th/2,label=ifelse(n==0,"None",paste0(k,"/",fm(n)))),size=pt(8),family=fam,colour=dk)+
+  scale_colour_manual(values=c(`FALSE`=ink,`TRUE`="white"),guide="none")+scale_fill_gradient(low="#EEF2F7",high=navy,limits=c(5,72),guide="none")
+for (j in 1:2) S2 <- S2+tx(x0[j]-6,yt+14.1,c("A","B")[j],11,0,"bold")+tx(x0[j]-.2,yt+14,c("Men","Women")[j],9,0,"bold")+tx(x0[j]+(4*tw+3*g)/2,yt+8.4,"PREVENT 10-year risk of total CVD",8)+tx(x0[j]+(0:3)*(tw+g)+tw/2,yt+3.4,rb,8)
+S2 <- S2+tx(x0[1]-1.6,yt-(0:3)*(th+g)-th/2,ab,8,1)+tx(x0[1]-1.6,yt+3.4,"Age, years",8,1)
+bx <- 55; bw <- 50; S2 <- S2+annotation_raster(bar("#EEF2F7",navy),bx,bx+bw,5.2,7.6,interpolate=TRUE)+tx(bx+bw*(c(10,30,50,70)-5)/67,3,c("10","30","50","70"),8)+tx(bx-2,6.4,"Mobility limitation, %",8,1)+canvas(W,H)
+save(S2,"Supplementary Figure S2",W,H)
