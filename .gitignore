@@ -1,4 +1,4 @@
-results/*.rds
+data/model_data.rds
 Rplots.pdf
 .Rhistory
 .DS_Store

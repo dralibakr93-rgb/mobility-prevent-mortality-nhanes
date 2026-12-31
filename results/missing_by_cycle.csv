@@ -1,163 +1,163 @@
-cycle,miss,N,var,set
-2003-2004,105,957,At least 1 PREVENT input,Eligible adults
-2005-2006,78,853,At least 1 PREVENT input,Eligible adults
-2007-2008,133,1276,At least 1 PREVENT input,Eligible adults
-2009-2010,135,1262,At least 1 PREVENT input,Eligible adults
-2011-2012,133,1079,At least 1 PREVENT input,Eligible adults
-2013-2014,111,1152,At least 1 PREVENT input,Eligible adults
-2015-2016,92,1124,At least 1 PREVENT input,Eligible adults
-2017-2018,132,1263,At least 1 PREVENT input,Eligible adults
-All,919,8966,At least 1 PREVENT input,Eligible adults
-2003-2004,51,957,eGFR,Eligible adults
-2005-2006,36,853,eGFR,Eligible adults
-2007-2008,79,1276,eGFR,Eligible adults
-2009-2010,72,1262,eGFR,Eligible adults
-2011-2012,91,1079,eGFR,Eligible adults
-2013-2014,63,1152,eGFR,Eligible adults
-2015-2016,58,1124,eGFR,Eligible adults
-2017-2018,80,1263,eGFR,Eligible adults
-All,530,8966,eGFR,Eligible adults
-2003-2004,42,957,Total cholesterol,Eligible adults
-2005-2006,34,853,Total cholesterol,Eligible adults
-2007-2008,73,1276,Total cholesterol,Eligible adults
-2009-2010,71,1262,Total cholesterol,Eligible adults
-2011-2012,88,1079,Total cholesterol,Eligible adults
-2013-2014,58,1152,Total cholesterol,Eligible adults
-2015-2016,57,1124,Total cholesterol,Eligible adults
-2017-2018,72,1263,Total cholesterol,Eligible adults
-All,495,8966,Total cholesterol,Eligible adults
-2003-2004,42,957,HDL cholesterol,Eligible adults
-2005-2006,34,853,HDL cholesterol,Eligible adults
-2007-2008,73,1276,HDL cholesterol,Eligible adults
-2009-2010,71,1262,HDL cholesterol,Eligible adults
-2011-2012,88,1079,HDL cholesterol,Eligible adults
-2013-2014,58,1152,HDL cholesterol,Eligible adults
-2015-2016,57,1124,HDL cholesterol,Eligible adults
-2017-2018,72,1263,HDL cholesterol,Eligible adults
-All,495,8966,HDL cholesterol,Eligible adults
-2003-2004,46,957,Systolic blood pressure,Eligible adults
-2005-2006,32,853,Systolic blood pressure,Eligible adults
-2007-2008,50,1276,Systolic blood pressure,Eligible adults
-2009-2010,49,1262,Systolic blood pressure,Eligible adults
-2011-2012,35,1079,Systolic blood pressure,Eligible adults
-2013-2014,37,1152,Systolic blood pressure,Eligible adults
-2015-2016,23,1124,Systolic blood pressure,Eligible adults
-2017-2018,45,1263,Systolic blood pressure,Eligible adults
-All,317,8966,Systolic blood pressure,Eligible adults
-2003-2004,14,957,Body mass index,Eligible adults
-2005-2006,15,853,Body mass index,Eligible adults
-2007-2008,20,1276,Body mass index,Eligible adults
-2009-2010,19,1262,Body mass index,Eligible adults
-2011-2012,13,1079,Body mass index,Eligible adults
-2013-2014,14,1152,Body mass index,Eligible adults
-2015-2016,19,1124,Body mass index,Eligible adults
-2017-2018,17,1263,Body mass index,Eligible adults
-All,131,8966,Body mass index,Eligible adults
-2003-2004,4,957,Antihypertensive use,Eligible adults
-2005-2006,3,853,Antihypertensive use,Eligible adults
-2007-2008,2,1276,Antihypertensive use,Eligible adults
-2009-2010,2,1262,Antihypertensive use,Eligible adults
-2011-2012,1,1079,Antihypertensive use,Eligible adults
-2013-2014,4,1152,Antihypertensive use,Eligible adults
-2015-2016,0,1124,Antihypertensive use,Eligible adults
-2017-2018,4,1263,Antihypertensive use,Eligible adults
-All,20,8966,Antihypertensive use,Eligible adults
-2003-2004,1,957,Current smoking,Eligible adults
-2005-2006,1,853,Current smoking,Eligible adults
-2007-2008,2,1276,Current smoking,Eligible adults
-2009-2010,0,1262,Current smoking,Eligible adults
-2011-2012,1,1079,Current smoking,Eligible adults
-2013-2014,1,1152,Current smoking,Eligible adults
-2015-2016,4,1124,Current smoking,Eligible adults
-2017-2018,0,1263,Current smoking,Eligible adults
-All,10,8966,Current smoking,Eligible adults
-2003-2004,0,957,Diabetes,Eligible adults
-2005-2006,1,853,Diabetes,Eligible adults
-2007-2008,1,1276,Diabetes,Eligible adults
-2009-2010,1,1262,Diabetes,Eligible adults
-2011-2012,0,1079,Diabetes,Eligible adults
-2013-2014,1,1152,Diabetes,Eligible adults
-2015-2016,0,1124,Diabetes,Eligible adults
-2017-2018,0,1263,Diabetes,Eligible adults
-All,4,8966,Diabetes,Eligible adults
-2003-2004,0,957,Statin use,Eligible adults
-2005-2006,0,853,Statin use,Eligible adults
-2007-2008,0,1276,Statin use,Eligible adults
-2009-2010,0,1262,Statin use,Eligible adults
-2011-2012,0,1079,Statin use,Eligible adults
-2013-2014,0,1152,Statin use,Eligible adults
-2015-2016,0,1124,Statin use,Eligible adults
-2017-2018,0,1263,Statin use,Eligible adults
-All,0,8966,Statin use,Eligible adults
-2003-2004,13,957,Mobility,Eligible adults
-2005-2006,7,853,Mobility,Eligible adults
-2007-2008,15,1276,Mobility,Eligible adults
-2009-2010,7,1262,Mobility,Eligible adults
-2011-2012,11,1079,Mobility,Eligible adults
-2013-2014,9,1152,Mobility,Eligible adults
-2015-2016,11,1124,Mobility,Eligible adults
-2017-2018,11,1263,Mobility,Eligible adults
-All,84,8966,Mobility,Eligible adults
-2003-2004,47,757,Family income,Analysed cohort
-2005-2006,30,686,Family income,Analysed cohort
-2007-2008,84,1009,Family income,Analysed cohort
-2009-2010,99,969,Family income,Analysed cohort
-2011-2012,75,819,Family income,Analysed cohort
-2013-2014,78,881,Family income,Analysed cohort
-2015-2016,101,867,Family income,Analysed cohort
-2017-2018,127,952,Family income,Analysed cohort
-All,641,6940,Family income,Analysed cohort
-2005-2006,28,686,Depressive symptoms,Analysed cohort
-2007-2008,31,1009,Depressive symptoms,Analysed cohort
-2009-2010,76,969,Depressive symptoms,Analysed cohort
-2011-2012,32,819,Depressive symptoms,Analysed cohort
-2013-2014,34,881,Depressive symptoms,Analysed cohort
-2015-2016,41,867,Depressive symptoms,Analysed cohort
-2017-2018,40,952,Depressive symptoms,Analysed cohort
-All,282,6183,Depressive symptoms,Analysed cohort
-2003-2004,2,757,Chronic lung disease,Analysed cohort
-2005-2006,1,686,Chronic lung disease,Analysed cohort
-2007-2008,5,1009,Chronic lung disease,Analysed cohort
-2009-2010,3,969,Chronic lung disease,Analysed cohort
-2011-2012,1,819,Chronic lung disease,Analysed cohort
-2013-2014,1,881,Chronic lung disease,Analysed cohort
-2015-2016,5,867,Chronic lung disease,Analysed cohort
-2017-2018,2,952,Chronic lung disease,Analysed cohort
-All,20,6940,Chronic lung disease,Analysed cohort
-2003-2004,3,757,Arthritis,Analysed cohort
-2005-2006,1,686,Arthritis,Analysed cohort
-2007-2008,2,1009,Arthritis,Analysed cohort
-2009-2010,1,969,Arthritis,Analysed cohort
-2011-2012,1,819,Arthritis,Analysed cohort
-2013-2014,5,881,Arthritis,Analysed cohort
-2015-2016,3,867,Arthritis,Analysed cohort
-2017-2018,3,952,Arthritis,Analysed cohort
-All,19,6940,Arthritis,Analysed cohort
-2003-2004,1,757,Cancer history,Analysed cohort
-2005-2006,1,686,Cancer history,Analysed cohort
-2007-2008,2,1009,Cancer history,Analysed cohort
-2009-2010,1,969,Cancer history,Analysed cohort
-2011-2012,1,819,Cancer history,Analysed cohort
-2013-2014,0,881,Cancer history,Analysed cohort
-2015-2016,1,867,Cancer history,Analysed cohort
-2017-2018,0,952,Cancer history,Analysed cohort
-All,7,6940,Cancer history,Analysed cohort
-2003-2004,0,757,Education,Analysed cohort
-2005-2006,1,686,Education,Analysed cohort
-2007-2008,0,1009,Education,Analysed cohort
-2009-2010,1,969,Education,Analysed cohort
-2011-2012,0,819,Education,Analysed cohort
-2013-2014,0,881,Education,Analysed cohort
-2015-2016,0,867,Education,Analysed cohort
-2017-2018,2,952,Education,Analysed cohort
-All,4,6940,Education,Analysed cohort
-2003-2004,0,757,Smoking history,Analysed cohort
-2005-2006,0,686,Smoking history,Analysed cohort
-2007-2008,0,1009,Smoking history,Analysed cohort
-2009-2010,0,969,Smoking history,Analysed cohort
-2011-2012,0,819,Smoking history,Analysed cohort
-2013-2014,0,881,Smoking history,Analysed cohort
-2015-2016,0,867,Smoking history,Analysed cohort
-2017-2018,0,952,Smoking history,Analysed cohort
-All,0,6940,Smoking history,Analysed cohort
-2003-2004,,,Depressive symptoms,Analysed cohort
+set,variable,cycle,missing,participants
+Eligible adults,At least 1 PREVENT input,2003-2004,105,957
+Eligible adults,At least 1 PREVENT input,2005-2006,78,853
+Eligible adults,At least 1 PREVENT input,2007-2008,133,1276
+Eligible adults,At least 1 PREVENT input,2009-2010,135,1262
+Eligible adults,At least 1 PREVENT input,2011-2012,133,1079
+Eligible adults,At least 1 PREVENT input,2013-2014,111,1152
+Eligible adults,At least 1 PREVENT input,2015-2016,92,1124
+Eligible adults,At least 1 PREVENT input,2017-2018,132,1263
+Eligible adults,At least 1 PREVENT input,All,919,8966
+Eligible adults,Estimated GFR,2003-2004,51,957
+Eligible adults,Estimated GFR,2005-2006,36,853
+Eligible adults,Estimated GFR,2007-2008,79,1276
+Eligible adults,Estimated GFR,2009-2010,72,1262
+Eligible adults,Estimated GFR,2011-2012,91,1079
+Eligible adults,Estimated GFR,2013-2014,63,1152
+Eligible adults,Estimated GFR,2015-2016,58,1124
+Eligible adults,Estimated GFR,2017-2018,80,1263
+Eligible adults,Estimated GFR,All,530,8966
+Eligible adults,Total cholesterol,2003-2004,42,957
+Eligible adults,Total cholesterol,2005-2006,34,853
+Eligible adults,Total cholesterol,2007-2008,73,1276
+Eligible adults,Total cholesterol,2009-2010,71,1262
+Eligible adults,Total cholesterol,2011-2012,88,1079
+Eligible adults,Total cholesterol,2013-2014,58,1152
+Eligible adults,Total cholesterol,2015-2016,57,1124
+Eligible adults,Total cholesterol,2017-2018,72,1263
+Eligible adults,Total cholesterol,All,495,8966
+Eligible adults,HDL cholesterol,2003-2004,42,957
+Eligible adults,HDL cholesterol,2005-2006,34,853
+Eligible adults,HDL cholesterol,2007-2008,73,1276
+Eligible adults,HDL cholesterol,2009-2010,71,1262
+Eligible adults,HDL cholesterol,2011-2012,88,1079
+Eligible adults,HDL cholesterol,2013-2014,58,1152
+Eligible adults,HDL cholesterol,2015-2016,57,1124
+Eligible adults,HDL cholesterol,2017-2018,72,1263
+Eligible adults,HDL cholesterol,All,495,8966
+Eligible adults,Systolic blood pressure,2003-2004,46,957
+Eligible adults,Systolic blood pressure,2005-2006,32,853
+Eligible adults,Systolic blood pressure,2007-2008,50,1276
+Eligible adults,Systolic blood pressure,2009-2010,49,1262
+Eligible adults,Systolic blood pressure,2011-2012,35,1079
+Eligible adults,Systolic blood pressure,2013-2014,37,1152
+Eligible adults,Systolic blood pressure,2015-2016,23,1124
+Eligible adults,Systolic blood pressure,2017-2018,45,1263
+Eligible adults,Systolic blood pressure,All,317,8966
+Eligible adults,Body mass index,2003-2004,14,957
+Eligible adults,Body mass index,2005-2006,15,853
+Eligible adults,Body mass index,2007-2008,20,1276
+Eligible adults,Body mass index,2009-2010,19,1262
+Eligible adults,Body mass index,2011-2012,13,1079
+Eligible adults,Body mass index,2013-2014,14,1152
+Eligible adults,Body mass index,2015-2016,19,1124
+Eligible adults,Body mass index,2017-2018,17,1263
+Eligible adults,Body mass index,All,131,8966
+Eligible adults,Blood pressure medication,2003-2004,4,957
+Eligible adults,Blood pressure medication,2005-2006,3,853
+Eligible adults,Blood pressure medication,2007-2008,2,1276
+Eligible adults,Blood pressure medication,2009-2010,2,1262
+Eligible adults,Blood pressure medication,2011-2012,1,1079
+Eligible adults,Blood pressure medication,2013-2014,4,1152
+Eligible adults,Blood pressure medication,2015-2016,0,1124
+Eligible adults,Blood pressure medication,2017-2018,4,1263
+Eligible adults,Blood pressure medication,All,20,8966
+Eligible adults,Current smoking,2003-2004,1,957
+Eligible adults,Current smoking,2005-2006,1,853
+Eligible adults,Current smoking,2007-2008,2,1276
+Eligible adults,Current smoking,2009-2010,0,1262
+Eligible adults,Current smoking,2011-2012,1,1079
+Eligible adults,Current smoking,2013-2014,1,1152
+Eligible adults,Current smoking,2015-2016,4,1124
+Eligible adults,Current smoking,2017-2018,0,1263
+Eligible adults,Current smoking,All,10,8966
+Eligible adults,Diabetes,2003-2004,0,957
+Eligible adults,Diabetes,2005-2006,1,853
+Eligible adults,Diabetes,2007-2008,1,1276
+Eligible adults,Diabetes,2009-2010,1,1262
+Eligible adults,Diabetes,2011-2012,0,1079
+Eligible adults,Diabetes,2013-2014,1,1152
+Eligible adults,Diabetes,2015-2016,0,1124
+Eligible adults,Diabetes,2017-2018,0,1263
+Eligible adults,Diabetes,All,4,8966
+Eligible adults,Statin use,2003-2004,0,957
+Eligible adults,Statin use,2005-2006,0,853
+Eligible adults,Statin use,2007-2008,0,1276
+Eligible adults,Statin use,2009-2010,0,1262
+Eligible adults,Statin use,2011-2012,0,1079
+Eligible adults,Statin use,2013-2014,0,1152
+Eligible adults,Statin use,2015-2016,0,1124
+Eligible adults,Statin use,2017-2018,0,1263
+Eligible adults,Statin use,All,0,8966
+Eligible adults,Mobility questions,2003-2004,13,957
+Eligible adults,Mobility questions,2005-2006,7,853
+Eligible adults,Mobility questions,2007-2008,15,1276
+Eligible adults,Mobility questions,2009-2010,7,1262
+Eligible adults,Mobility questions,2011-2012,11,1079
+Eligible adults,Mobility questions,2013-2014,9,1152
+Eligible adults,Mobility questions,2015-2016,11,1124
+Eligible adults,Mobility questions,2017-2018,11,1263
+Eligible adults,Mobility questions,All,84,8966
+Analyzed participants,Family income,2003-2004,47,757
+Analyzed participants,Family income,2005-2006,30,686
+Analyzed participants,Family income,2007-2008,84,1009
+Analyzed participants,Family income,2009-2010,99,969
+Analyzed participants,Family income,2011-2012,75,819
+Analyzed participants,Family income,2013-2014,78,881
+Analyzed participants,Family income,2015-2016,101,867
+Analyzed participants,Family income,2017-2018,127,952
+Analyzed participants,Family income,All,641,6940
+Analyzed participants,Chronic lung disease,2003-2004,2,757
+Analyzed participants,Chronic lung disease,2005-2006,1,686
+Analyzed participants,Chronic lung disease,2007-2008,5,1009
+Analyzed participants,Chronic lung disease,2009-2010,3,969
+Analyzed participants,Chronic lung disease,2011-2012,1,819
+Analyzed participants,Chronic lung disease,2013-2014,1,881
+Analyzed participants,Chronic lung disease,2015-2016,5,867
+Analyzed participants,Chronic lung disease,2017-2018,2,952
+Analyzed participants,Chronic lung disease,All,20,6940
+Analyzed participants,Arthritis,2003-2004,3,757
+Analyzed participants,Arthritis,2005-2006,1,686
+Analyzed participants,Arthritis,2007-2008,2,1009
+Analyzed participants,Arthritis,2009-2010,1,969
+Analyzed participants,Arthritis,2011-2012,1,819
+Analyzed participants,Arthritis,2013-2014,5,881
+Analyzed participants,Arthritis,2015-2016,3,867
+Analyzed participants,Arthritis,2017-2018,3,952
+Analyzed participants,Arthritis,All,19,6940
+Analyzed participants,Cancer history,2003-2004,1,757
+Analyzed participants,Cancer history,2005-2006,1,686
+Analyzed participants,Cancer history,2007-2008,2,1009
+Analyzed participants,Cancer history,2009-2010,1,969
+Analyzed participants,Cancer history,2011-2012,1,819
+Analyzed participants,Cancer history,2013-2014,0,881
+Analyzed participants,Cancer history,2015-2016,1,867
+Analyzed participants,Cancer history,2017-2018,0,952
+Analyzed participants,Cancer history,All,7,6940
+Analyzed participants,Education,2003-2004,0,757
+Analyzed participants,Education,2005-2006,1,686
+Analyzed participants,Education,2007-2008,0,1009
+Analyzed participants,Education,2009-2010,1,969
+Analyzed participants,Education,2011-2012,0,819
+Analyzed participants,Education,2013-2014,0,881
+Analyzed participants,Education,2015-2016,0,867
+Analyzed participants,Education,2017-2018,2,952
+Analyzed participants,Education,All,4,6940
+Analyzed participants,Smoking history,2003-2004,0,757
+Analyzed participants,Smoking history,2005-2006,0,686
+Analyzed participants,Smoking history,2007-2008,0,1009
+Analyzed participants,Smoking history,2009-2010,0,969
+Analyzed participants,Smoking history,2011-2012,0,819
+Analyzed participants,Smoking history,2013-2014,0,881
+Analyzed participants,Smoking history,2015-2016,0,867
+Analyzed participants,Smoking history,2017-2018,0,952
+Analyzed participants,Smoking history,All,0,6940
+Analyzed participants,Depressive symptoms (PHQ-9),2005-2006,28,686
+Analyzed participants,Depressive symptoms (PHQ-9),2007-2008,31,1009
+Analyzed participants,Depressive symptoms (PHQ-9),2009-2010,76,969
+Analyzed participants,Depressive symptoms (PHQ-9),2011-2012,32,819
+Analyzed participants,Depressive symptoms (PHQ-9),2013-2014,34,881
+Analyzed participants,Depressive symptoms (PHQ-9),2015-2016,41,867
+Analyzed participants,Depressive symptoms (PHQ-9),2017-2018,40,952
+Analyzed participants,Depressive symptoms (PHQ-9),All,282,6183
+Analyzed participants,Depressive symptoms (PHQ-9),2003-2004,,

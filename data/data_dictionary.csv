@@ -1,46 +1,45 @@
 variable,label,values
 SEQN,Respondent sequence number,NHANES identifier
-y,First year of the survey cycle,2003 to 2017
-strat,Masked variance stratum,SDMVSTRA
+cycle,First year of the survey cycle,2003 to 2017
+stratum,Masked variance stratum,SDMVSTRA
 psu,Masked variance sampling unit,SDMVPSU
-wt,Examination weight divided by 8 cycles,number of US adults represented
+exam_weight,Examination weight divided by 8 cycles,US adults represented
 age,Age at screening,years
 female,Sex,"1 woman, 0 man"
-race4,Race and ethnicity,"White, Black, Hispanic, Other"
-edu3,Education,"<HS, HS, >HS"
-pir,Family income to poverty ratio,0 to 5
-smkh,Smoking history,"Never, Former, Current"
-smk,Current smoking,"1 yes, 0 no"
-sbp,"Systolic blood pressure, mean after dropping the first reading",mm Hg
-tc,Total cholesterol,mg/dL
-hdl,HDL cholesterol,mg/dL
+race_ethnicity,Race and ethnicity,"White, Black, Hispanic, Other"
+education,Education,"Below high school, High school, Beyond high school"
+income_ratio,Family income to poverty ratio,0 to 5
+smoking,Smoking history,"Never, Former, Current"
+systolic_bp,"Systolic blood pressure, first reading dropped",mm Hg
+total_cholesterol,Total cholesterol,mg/dL
+hdl_cholesterol,HDL cholesterol,mg/dL
 bmi,Body mass index,kg/m2
-ht,Standing height,cm
-scr,"Serum creatinine, 2005 to 2006 recalibrated",mg/dL
-egfr,"Estimated glomerular filtration rate, 2021 creatinine equation",mL/min/1.73 m2
-dm,Diabetes,"1 yes, 0 no"
-bptx,Blood pressure medication,"1 yes, 0 no"
-statin1,Statin in the prescription record,"1 yes, 0 no"
-total_cvd,PREVENT 10-year risk of total cardiovascular disease,probability
-ascvd,PREVENT 10-year risk of atherosclerotic cardiovascular disease,probability
-heart_failure,PREVENT 10-year risk of heart failure,probability
-mob,Any mobility limitation,"1 yes, 0 no"
-lev,Degree of mobility limitation,"None, Some, Much (much difficulty, inability or difficulty walking without equipment)"
-item,Activity that is difficult,"None, Stairs, Walk, Both, Equip"
-eq,Difficulty walking without special equipment (PFQ054),"1 yes, 2 no"
-wk,Difficulty walking a quarter mile (PFQ061B),"1 none, 2 some, 3 much, 4 unable"
-st,Difficulty climbing 10 steps (PFQ061C),"1 none, 2 some, 3 much, 4 unable"
-mskonly,Difficulty attributed only to musculoskeletal causes,"1 yes, 0 no"
-adl,Limitation in activities of daily living,"1 yes, 0 no"
-iadl,Limitation in instrumental activities,"1 yes, 0 no"
-arth,Arthritis,"1 yes, 0 no"
-copdx,Chronic lung disease,"1 yes, 0 no"
-ca,History of cancer,"1 yes, 0 no"
-hosp,Hospital stay in the past year,"1 yes, 2 no"
-phq,"PHQ-9 score, from 2005 onward",0 to 27
-grip,"Combined grip strength, 2011 to 2014",kg
-t,Follow-up from the examination,years
-dth,Death from any cause,"1 yes, 0 no"
-cvd,Cardiovascular death (heart disease or cerebrovascular disease),"1 yes, 0 no"
-ncv,Noncardiovascular death,"1 yes, 0 no"
-cause,Leading underlying cause of death (UCOD_LEADING),public-use linked mortality file codes
+height,Standing height,cm
+creatinine,"Serum creatinine, 2005 to 2006 recalibrated",mg/dL
+egfr,"Estimated GFR, 2021 creatinine equation",mL/min/1.73 m2
+diabetes,Diabetes,"1 yes, 0 no"
+bp_medication,Blood pressure medication,"1 yes, 0 no"
+statin,Statin in the prescription record,"1 yes, 0 no"
+risk_total_cvd,PREVENT 10-year risk of total CVD,probability
+risk_ascvd,PREVENT 10-year risk of ASCVD,probability
+risk_heart_failure,PREVENT 10-year risk of heart failure,probability
+limitation,Any mobility limitation,"1 yes, 0 no"
+degree,Degree of mobility limitation,"None, Some, Severe"
+activity,Activity that is difficult,"None, Stairs, Walking, Both, Equipment"
+walk_equipment,Difficulty walking without equipment (PFQ054),"1 yes, 2 no"
+walk_quarter_mile,Walking a quarter mile (PFQ061B),"1 none, 2 some, 3 much, 4 unable"
+climb_10_steps,Climbing 10 steps (PFQ061C),"1 none, 2 some, 3 much, 4 unable"
+limitation_musculoskeletal_only,Musculoskeletal causes only,"TRUE, FALSE"
+adl_limitation,Limitation in activities of daily living,"1 yes, 0 no"
+iadl_limitation,Limitation in instrumental activities,"1 yes, 0 no"
+arthritis,Arthritis,"1 yes, 0 no"
+lung_disease,Chronic lung disease,"1 yes, 0 no"
+cancer,History of cancer,"1 yes, 0 no"
+hospital_stay,Hospital stay in the past year,"1 yes, 0 no"
+phq9,"PHQ-9 score, from 2005 onward",0 to 27
+grip_strength,"Combined grip strength, 2011 to 2014",kg
+followup_years,Follow-up from the examination,years
+any_death,Death from any cause,"1 yes, 0 no"
+cardiovascular_death,Death from heart or cerebrovascular disease,"1 yes, 0 no"
+noncardiovascular_death,Death from another cause,"1 yes, 0 no"
+cause_code,Underlying cause of death (UCOD_LEADING),codes of the mortality file

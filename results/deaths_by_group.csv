@@ -1,0 +1,11 @@
+variable,level,participants,cardiovascular_deaths,noncardiovascular_deaths
+limitation,0,5050,187,515
+limitation,1,1890,123,361
+degree,None,5050,187,515
+degree,Some,891,51,145
+degree,Severe,999,72,216
+activity,None,5050,187,515
+activity,Stairs,242,9,40
+activity,Walking,522,32,90
+activity,Both,420,31,84
+activity,Equipment,706,51,147

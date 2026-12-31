@@ -1,35 +1,56 @@
 # Mobility limitation, PREVENT risk and cause of death (NHANES 2003 to 2018)
 
-Analysis code and data for a cohort of 6,940 adults aged 60 to 79 years without reported cardiovascular disease, examined in the National Health and Nutrition Examination Survey (NHANES) from 2003 to 2018 and linked to death records through December 31, 2019.
+Analysis code and data for a cohort of 6,940 adults aged 60 to 79 years without reported cardiovascular disease. They were examined in the National Health and Nutrition Examination Survey (NHANES) from 2003 to 2018 and linked to death records through December 31, 2019.
 
 ## Run the analysis
 
-Set the working directory to this folder and run the scripts in this order.
+Open a terminal in this folder and run all scripts in order:
+
+```
+Rscript code/run_all.R
+```
+
+The scripts can also be run one at a time in the order of their numbers, with this folder as the working directory. The whole analysis takes 10 to 15 minutes, most of it in script 13.
 
 | Script | What it does | What it writes |
 |---|---|---|
-| `code/01_build_data.R` | reads the raw files, derives the variables and calculates PREVENT risk | `data/cohort.rds` |
-| `code/02_models.R` | cause-specific Cox models, further adjustment, interactions and sensitivity analyses | `results/setup.rds`, `results/models.csv` |
-| `code/02b_time_period_selection.R` | proportional hazards, follow-up limited to 5 and 10 years, survey cycles, selection weights, participants outside the body mass index range, overlap of the groups and a wider definition of cardiovascular death | `results/further_checks.csv`, `results/proportional_hazards.csv`, `results/overlap.csv` |
-| `code/03_absolute_risk.R` | 10-year risks, the noncardiovascular share of the excess deaths, survival at 2.5 years, the C statistic and the exploratory hazard matching, with jackknife intervals | `results/absolute_risk.csv`, `results/cells.csv`, `results/curves.csv` |
-| `code/03c_mortality_mix_and_horizon.R` | causes of death with and without limitation at 5 and 10 years, with a separate baseline hazard in each group and with follow-up limited to 10 years | `results/mortality_mix.csv` |
-| `code/03d_causes_of_death.R` | hazard ratios and 10-year risk differences by underlying cause of death | `results/causes.csv` |
-| `code/04_descriptive.R` | participant characteristics, prevalence, grip strength and multiple imputation | `results/table1.csv`, `results/prevalence.csv`, `results/imputation.csv` |
-| `code/04b_missing_by_cycle.R` | missing values in each survey cycle | `results/missing_by_cycle.csv` |
-| `code/04c_depressive_symptoms.R` | missing PHQ-9 scores and multiple imputation within the 2005 to 2018 cycles | `results/phq_missing.csv`, `results/imputation_2005_2018.csv` |
-| `code/05_figures.R` | Figures 1 to 4 | `figures` |
-| `code/05b_supplementary_figures.R` | Supplementary Figures S1 and S2 | `figures`, `results/overlap_cells.csv` |
-| `code/06_tables.R` | Tables 1 and 2 and Supplementary Tables S1 to S3 | `results/tables` |
-| `code/07_analytic_data.R` | analytic dataset and data dictionary | `data/analytic_data.csv`, `data/data_dictionary.csv` |
+| `01_build_cohort.R` | reads the raw files, derives the variables and calculates PREVENT risk | `data/cohort.rds` |
+| `02_prepare_model_data.R` | prepares outcomes, follow-up time and splines | `data/model_data.rds` |
+| `03_main_models.R` | primary model, degree and type of limitation, Models 2 and 3 | `main_models.csv` |
+| `04_subgroups_and_sensitivity.R` | interactions, subgroups and sensitivity analyses | `subgroups_and_sensitivity.csv` |
+| `05_time_and_survey_period.R` | follow-up time, survey cycles and proportional hazards | `time_and_period.csv`, `proportional_hazards.csv` |
+| `06_selection_and_overlap.R` | selection of the cohort and overlap of the two groups | `selection_and_overlap.csv`, `overlap_by_risk.csv`, `overlap_by_age.csv` |
+| `07_ten_year_risks.R` | standardized 5-year and 10-year risks with competing causes | `standardized_risks.csv`, `incidence_curves.csv` |
+| `08_underlying_causes.R` | hazard ratio and 10-year risk for each underlying cause of death | `underlying_causes.csv` |
+| `09_observed_risks.R` | observed 10-year risks by PREVENT risk, and survival at 2.5 years | `observed_risks.csv`, `survival_2_5_years.csv` |
+| `10_discrimination.R` | C statistic and the PREVENT risk that matches limitation | `discrimination.csv` |
+| `11_participant_characteristics.R` | characteristics, deaths by group, prevalence and grip strength | `characteristics_means.csv`, `characteristics_percentages.csv`, `deaths_by_group.csv`, `prevalence.csv`, `grip_strength.csv` |
+| `12_missing_data.R` | selection of the participants and missing values | `participant_flow.csv`, `analyzed_and_excluded.csv`, `missing_by_cycle.csv`, `phq9_availability.csv` |
+| `13_multiple_imputation.R` | Models 2 and 3 after multiple imputation | `multiple_imputation.csv` |
+| `14_figure_1.R` to `17_figure_4.R` | Figures 1 to 4 | `figures` |
+| `18_supplementary_figure_s1.R`, `19_supplementary_figure_s2.R` | Supplementary Figures S1 and S2 | `figures` |
+| `20_analytic_dataset.R` | analytic dataset and data dictionary | `data/analytic_data.csv`, `data/data_dictionary.csv` |
 
-The scripts also save intermediate `.rds` files in `results`; these are not stored here because every run writes them again. `code/05_figure_setup.R` holds the colors and helper functions that both figure scripts load. The multiple imputation takes about 5 minutes in `04_descriptive.R` and 4 minutes in `04c_depressive_symptoms.R`; the other scripts take about 5 minutes together.
+The CSV files of scripts 03 to 13 are in `results`. Two files are not run on their own: `functions.R` holds the functions that the analysis scripts share, and `figure_functions.R` those that the figure scripts share.
+
+## Where each table comes from
+
+| Table | Result files |
+|---|---|
+| Table 1 | `characteristics_means.csv`, `characteristics_percentages.csv` |
+| Table 2 | `deaths_by_group.csv`, `main_models.csv` |
+| Supplementary Table S1 | `analyzed_and_excluded.csv` |
+| Supplementary Table S2 | `observed_risks.csv`, `standardized_risks.csv` |
+| Supplementary Table S3 | `prevalence.csv` |
 
 ## Data
 
-- `data/raw`: the public NHANES files for 2003 to 2018 (demographics, body measures, blood pressure, questionnaires, prescription medications, laboratory files and grip strength) and the 2019 public-use linked mortality files, as released by the National Center for Health Statistics.
+- `data/raw`: the public NHANES files for 2003 to 2018 that the analysis reads (demographics, body measures, blood pressure, questionnaires, prescription medications, laboratory files and grip strength) and the 2019 public-use linked mortality files, as released by the National Center for Health Statistics.
 - `data/prevent_base_coefficients.csv`: published coefficients of the base PREVENT equations (Khan et al., Circulation 2024).
 - `data/cohort.rds`: all participants of the eight cycles, of every age, with the derived variables. The survey design is built on this file and then restricted to the cohort.
 - `data/analytic_data.csv`: the 6,940 analyzed participants, one row each. `data/data_dictionary.csv` explains every column.
+
+Script 02 writes `data/model_data.rds` again in every run, so that file is not stored here.
 
 The raw files can also be downloaded from https://wwwn.cdc.gov/nchs/nhanes/ and https://www.cdc.gov/nchs/data-linkage/mortality-public.htm.
 
