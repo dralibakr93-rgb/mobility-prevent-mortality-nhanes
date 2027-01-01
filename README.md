@@ -23,7 +23,7 @@ The scripts can also be run one at a time in the order of their numbers, with th
 | `07_ten_year_risks.R` | standardized 5-year and 10-year risks with competing causes | `standardized_risks.csv`, `incidence_curves.csv` |
 | `08_underlying_causes.R` | hazard ratio and 10-year risk for each underlying cause of death | `underlying_causes.csv` |
 | `09_observed_risks.R` | observed 10-year risks by PREVENT risk, and survival at 2.5 years | `observed_risks.csv`, `survival_2_5_years.csv` |
-| `10_discrimination.R` | C statistic and the PREVENT risk that matches limitation | `discrimination.csv` |
+| `10_discrimination.R` | C statistic without and with mobility limitation | `discrimination.csv` |
 | `11_participant_characteristics.R` | characteristics, deaths by group, prevalence and grip strength | `characteristics_means.csv`, `characteristics_percentages.csv`, `deaths_by_group.csv`, `prevalence.csv`, `grip_strength.csv` |
 | `12_missing_data.R` | selection of the participants and missing values | `participant_flow.csv`, `analyzed_and_excluded.csv`, `missing_by_cycle.csv`, `phq9_availability.csv` |
 | `13_multiple_imputation.R` | Models 2 and 3 after multiple imputation | `multiple_imputation.csv` |

@@ -1,5 +1,4 @@
-# C statistic for cardiovascular death without and with mobility limitation, and the PREVENT risk
-# at which adults without limitation have the hazard of adults with limitation at a 7.5% risk
+# C statistic for cardiovascular death without and with mobility limitation
 # Reads data/model_data.rds
 # Writes results/discrimination.csv
 
@@ -16,22 +15,13 @@ c_statistic <- function(covariates, data) {
   concordance(model, ymax = 10)$concordance
 }
 
-matching_risk <- function(risk, data) {
-  model <- coxph(
-    Surv(followup_years, cardiovascular_death) ~ limitation + logit_risk,
-    data = data, weights = weight
-  )
-  shift <- coef(model)[["limitation"]] / coef(model)[["logit_risk"]]
-  plogis(qlogis(risk) + shift)
-}
-
 statistics <- function(weights) {
   data <- copy(cohort)
   data[, weight := weights]
   data <- data[weight > 0]
   without <- c_statistic(primary_covariates, data)
   with <- c_statistic(paste("limitation", primary_covariates, sep = " + "), data)
-  c(without, with, with - without, matching_risk(0.075, data))
+  c(without, with, with - without)
 }
 estimates <- statistics(cohort$exam_weight)
 standard_errors <- jackknife_se(
@@ -39,19 +29,17 @@ standard_errors <- jackknife_se(
   replicate_statistic(statistics, replicates$weights),
   replicates$scale
 )
-margins <- critical * standard_errors[1:3]
-interval <- logit_interval(estimates[4], standard_errors[4], critical)
+margins <- critical * standard_errors
 
 results <- data.table(
   measure = c(
     "C statistic, PREVENT risk, age and sex",
     "C statistic, mobility limitation added",
-    "Change in C statistic",
-    "PREVENT risk that matches limitation at 7.5%"
+    "Change in C statistic"
   ),
   estimate = estimates,
-  lower = c(estimates[1:3] - margins, interval$lower),
-  upper = c(estimates[1:3] + margins, interval$upper)
+  lower = estimates - margins,
+  upper = estimates + margins
 )
 fwrite(results, "results/discrimination.csv")
 print(results)
